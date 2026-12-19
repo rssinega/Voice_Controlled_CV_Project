@@ -1,0 +1,74 @@
+import pyttsx3
+import cv2
+import speech_recognition as sr
+
+
+laptop=pyttsx3.init()
+laptop.say("Iam ready. Give a voice command.")
+laptop.runAndWait()
+
+
+img=cv2.imread(r"C:\Users\srs11\Downloads\VOICE_CV_PROJECT\4_image.jpg")
+if img is None:
+    print("Image is not fount")
+
+
+r=sr.Recognizer()
+print("voice control started")
+
+
+while True:
+    try:
+        with sr.Microphone() as source:
+            print("listening!")
+            audio=r.listen(source)
+        text=r.recognize_google(audio).lower()
+        print("you said:",text)
+# image open
+        if "open image" in text:
+            img=cv2.imread(r"C:\Users\srs11\Downloads\VOICE_CV_PROJECT\4_image.jpg")
+            cv2.imshow("Original image",img)
+            laptop.say("Opening image")
+
+# web cam
+
+        elif "open camera" in text:
+            cap=cv2.VideoCapture(0)
+            laptop.say("camera Opened")
+            laptop.runAndWait()
+
+            while cap.isOpened():
+                ret,frame=cap.read()
+
+                if not ret:
+                    print("Camera is working")
+                    break
+                cv2.imshow("Live webcam",frame)
+
+                if cv2.waitKey(1) & 0xFF == ord('a'):
+                    break
+            cap.release()
+            cv2.destroyAllWindows("Live Webcam")
+
+            laptop.say("Closed camera")
+
+# exit camera
+
+        elif "exit camera" in text:
+            laptop.say("camera closed")
+
+# exit
+        elif "exit" in text:
+            laptop.say("project stopped.goodbye!")
+            laptop.runAndWait()
+            break
+        else:
+            laptop.say("Command not recognized")
+            laptop.runAndWait()
+            cv2.waitKey(1)
+
+
+    except sr.UnknownValueError:
+        print("Sorry,try again")
+    except sr.RequestError:
+        print("Speech Recognition service error")

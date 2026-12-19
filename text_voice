@@ -1,0 +1,6 @@
+import pyttsx3
+laptop=pyttsx3.init()
+
+laptop.say("hi how are you")
+
+laptop.runAndWait()

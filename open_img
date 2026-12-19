@@ -1,0 +1,21 @@
+import speech_recognition as sr
+import pyttsx3
+import cv2
+
+r=sr.Recognizer()
+laptop=pyttsx3.init()
+
+with sr.Microphone() as source:
+    print("Speak Something..")
+    audio= r.listen(source)
+try:
+    text=r.recognize_google(audio)
+    print("you said:",text)
+
+    if "open image" in text:
+        img=cv2.imread(r"C:\Users\srs11\Downloads\VOICE_CV_PROJECT\flower.jpg.jpg")
+        cv2.imshow("Flower Image",img)
+        cv2.waitKey(0)
+        cv2.destroyAllWindows()
+except:
+    print("Sorry,I cound not understand")

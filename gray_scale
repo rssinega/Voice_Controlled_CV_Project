@@ -1,0 +1,80 @@
+# import speech_recognition as sr
+# import cv2
+# r=sr.Recognizer()
+
+# with sr.Microphone() as source:
+#     print("Speak Something..")
+#     audio= r.listen(source)
+# try:
+#     text=r.recognize_google(audio).lower()
+#     print("you said:",text)
+
+#     if "open image" in text:
+#        img=cv2.imread(r"C:\Users\srs11\Downloads\VOICE_CV_PROJECT\flower.jpg.jpg")
+#        cv2.imshow("Flower Image",img)
+#     elif "gray" in text or "grey" in text:
+#         img=cv2.imread(r"C:\Users\srs11\Downloads\VOICE_CV_PROJECT\flower.jpg.jpg")
+#         gray=cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+#         cv2.imshow("Grayscale Image",gray)
+
+#     cv2.waitKey(0)
+#     cv2.destroyAllWindows()
+# except:
+#     print("Sorry,I cound not understand")
+
+
+# image rotation
+
+# import speech_recognition as sr
+# import cv2
+# r=sr.Recognizer()
+
+# with sr.Microphone() as source:
+#     print("Speak Something..")
+#     audio= r.listen(source)
+# try:
+#     text=r.recognize_google(audio)
+#     print("you said:",text)
+
+#     if "open image" in text:
+#        img=cv2.imread(r"C:\Users\srs11\Downloads\VOICE_CV_PROJECT\flower.jpg.jpg")
+#        cv2.imshow("Flower Image",img)
+
+#     elif "rotate" in text:
+#         img=cv2.imread(r"C:\Users\srs11\Downloads\VOICE_CV_PROJECT\flower.jpg.jpg")
+#         rotate=cv2.rotate(img,cv2.ROTATE_90_CLOCKWISE)
+#         cv2.imshow("Rotated image",rotate)
+
+#     cv2.waitKey(0)
+#     cv2.destroyAllWindows()
+# except:
+#     print("Sorry,I cound not understand")
+
+
+# flip image
+
+import speech_recognition as sr
+import cv2
+r=sr.Recognizer()
+
+with sr.Microphone() as source:
+    print("Speak Something..")
+    audio= r.listen(source)
+try:
+    text=r.recognize_google(audio).lower()
+    print("you said:",text)
+
+    if "open image" in text:
+       img=cv2.imread(r"C:\Users\srs11\Downloads\VOICE_CV_PROJECT\flower.jpg.jpg")
+       cv2.imshow("Flower Image",img)
+    elif "flip" in text:
+        img=cv2.imread(r"C:\Users\srs11\Downloads\VOICE_CV_PROJECT\flower.jpg.jpg")
+        flipped=cv2.flip(img,1)
+        cv2.imshow("flipped Image",flipped)
+
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+except:
+    print("Sorry,I cound not understand")
+
+

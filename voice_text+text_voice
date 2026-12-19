@@ -1,0 +1,21 @@
+import speech_recognition as sr
+import pyttsx3
+
+r=sr.Recognizer()
+laptop=pyttsx3.init()
+
+with sr.Microphone() as source:
+    print("Speak Something..")
+    audio= r.listen(source)
+try:
+    text=r.recognize_google(audio)
+    print("you said:",text)
+
+    laptop.say("you said" + text)
+    laptop.runAndWait()
+
+except:
+    print("Sorry,I cound not understand")
+    laptop.say("Sorry,I cound not understand")
+
+    laptop.runAndWait()
